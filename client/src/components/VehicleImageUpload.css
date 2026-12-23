@@ -1,0 +1,365 @@
+.vehicle-details-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 55px 4%;
+  background:
+    radial-gradient(ellipse at top left, rgba(0, 112, 255, 0.13), transparent 40%),
+    #080d17;
+  color: #fff;
+}
+
+.vehicle-details-heading {
+  max-width: 1500px;
+  margin: 0 auto 30px;
+}
+
+.vehicle-details-heading > span,
+.vehicle-id-banner span {
+  color: #55aaff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.vehicle-details-heading h1 {
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
+
+.vehicle-details-heading p {
+  color: #91a0b5;
+  font-size: 15px;
+}
+
+.vehicle-id-banner {
+  max-width: 1500px;
+  margin: 0 auto 25px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(110deg, #14243a, #101827);
+  border: 1px solid #263d5b;
+  border-radius: 15px;
+}
+
+.vehicle-id-banner h3 {
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.vehicle-status {
+  color: #4ade80 !important;
+  letter-spacing: 0 !important;
+  font-size: 13px !important;
+}
+
+.vehicle-upload-page {
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+}
+
+.vehicle-upload-card {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 38px;
+  background: linear-gradient(145deg, #131e30, #0d1523);
+  border: 1px solid #293d58;
+  border-radius: 20px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+.upload-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 28px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #29394e;
+}
+
+.upload-eyebrow {
+  color: #55aaff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.upload-header h2 {
+  font-size: 30px;
+  margin: 12px 0 8px;
+  font-weight: 800;
+}
+
+.upload-header p {
+  color: #91a0b5;
+  font-size: 15px;
+}
+
+.upload-header-icon {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #164d86, #102b4b);
+  border: 1px solid #347bc0;
+  border-radius: 18px;
+  font-size: 34px;
+}
+
+.upload-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.upload-label,
+.form-group label {
+  display: block;
+  color: #e2eaf5;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.upload-dropzone {
+  min-height: 340px;
+  padding: 30px;
+  border: 2px dashed #385c83;
+  background: rgba(7, 18, 33, 0.8);
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-dropzone:hover {
+  border-color: #38a5ff;
+  background: #10223a;
+  box-shadow: 0 0 30px rgba(41, 152, 255, 0.1);
+}
+
+.upload-dropzone input {
+  display: none;
+}
+
+.upload-icon {
+  font-size: 58px;
+  margin-bottom: 20px;
+}
+
+.upload-dropzone h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.upload-dropzone p {
+  color: #9aabc0;
+  font-size: 14px;
+}
+
+.upload-file-info {
+  margin-top: 22px;
+  color: #71849c;
+  font-size: 12px;
+}
+
+.selected-file {
+  margin-top: 18px;
+  color: #4ade80;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.image-preview-box {
+  height: 340px;
+  background: #091321;
+  border: 1px solid #30445e;
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.image-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #080d17;
+}
+
+.preview-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #71849c;
+}
+
+.preview-placeholder span {
+  font-size: 75px;
+  margin-bottom: 18px;
+}
+
+.preview-placeholder p {
+  font-size: 14px;
+}
+
+.upload-form-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 58px;
+  padding: 0 18px;
+  background: #091321;
+  border: 1px solid #354b65;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2998ff;
+  box-shadow: 0 0 0 3px rgba(41, 152, 255, 0.13);
+}
+
+.form-group input::placeholder {
+  color: #71849c;
+}
+
+.form-group select option {
+  background: #111827;
+}
+
+.primary-image-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  margin-top: 28px;
+  background: #0a1728;
+  border: 1px solid #2b405b;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.primary-image-option input {
+  width: 20px;
+  height: 20px;
+  accent-color: #168cff;
+}
+
+.primary-image-option strong {
+  font-size: 15px;
+}
+
+.primary-image-option p {
+  margin-top: 6px;
+  color: #91a0b5;
+  font-size: 13px;
+}
+
+.upload-progress {
+  margin-top: 28px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #d5e2f1;
+  font-size: 14px;
+}
+
+.progress-track {
+  height: 10px;
+  background: #29394e;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0878e8, #45c1ff);
+  border-radius: 20px;
+  transition: width 0.3s;
+}
+
+.upload-submit-button {
+  width: 100%;
+  height: 60px;
+  margin-top: 30px;
+  background: linear-gradient(100deg, #0878e8, #159cff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.upload-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(21, 156, 255, 0.25);
+}
+
+.upload-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-security-note {
+  margin-top: 20px;
+  text-align: center;
+  color: #71849c;
+  font-size: 13px;
+}
+
+@media (max-width: 750px) {
+  .vehicle-details-page {
+    padding: 30px 15px;
+  }
+
+  .vehicle-upload-card {
+    padding: 22px 17px;
+  }
+
+  .upload-content,
+  .upload-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-dropzone,
+  .image-preview-box {
+    min-height: 250px;
+    height: 250px;
+  }
+
+  .vehicle-id-banner {
+    gap: 15px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .upload-header h2 {
+    font-size: 24px;
+  }
+}

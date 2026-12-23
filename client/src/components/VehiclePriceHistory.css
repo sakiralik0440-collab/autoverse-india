@@ -1,0 +1,158 @@
+.vehicle-price-history {
+  margin-top: 40px;
+  padding: 35px;
+  color: #fff;
+  background: linear-gradient(145deg, #101a29, #172438);
+  border: 1px solid #26364b;
+  border-radius: 18px;
+}
+
+.price-history-label {
+  color: #45a4ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.vehicle-price-history > h2 {
+  margin: 10px 0 25px;
+  font-size: 28px;
+}
+
+.price-current-card,
+.price-change-card {
+  padding: 22px;
+  margin-bottom: 18px;
+  background: #0d1726;
+  border: 1px solid #34465f;
+  border-radius: 12px;
+}
+
+.price-current-card p,
+.price-change-card p {
+  color: #aab8ca;
+  font-size: 14px;
+}
+
+.price-current-card h3 {
+  margin-top: 10px;
+  color: #55b8ff;
+  font-size: 32px;
+}
+
+.price-change-card h3 {
+  margin: 10px 0;
+  font-size: 24px;
+}
+
+.price-change-card strong {
+  display: inline-block;
+  margin-top: 12px;
+  color: #55b8ff;
+  font-size: 20px;
+}
+
+.price-history-records {
+  margin-top: 30px;
+}
+
+.price-history-records h3 {
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.price-history-record {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  align-items: center;
+  padding: 18px;
+  margin-bottom: 10px;
+  background: #172438;
+  border: 1px solid #26364b;
+  border-radius: 10px;
+}
+
+.price-history-record span,
+.price-history-record small {
+  color: #aab8ca;
+  font-size: 13px;
+}
+
+.price-history-record strong {
+  color: #55b8ff;
+}
+
+.price-history-message {
+  padding: 25px;
+  color: #aab8ca;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .vehicle-price-history {
+    padding: 20px;
+  }
+
+  .vehicle-price-history > h2 {
+    font-size: 23px;
+  }
+
+  .price-history-record {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.price-trend-chart {
+  margin-top: 35px;
+  padding: 22px;
+  background: #0d1726;
+  border: 1px solid #34465f;
+  border-radius: 12px;
+}
+
+.price-trend-chart h3 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+.price-trend-chart p {
+  color: #aab8ca;
+}
+
+.chart-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.chart-container svg {
+  display: block;
+  width: 100%;
+  min-width: 400px;
+  height: auto;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+  overflow-x: auto;
+}
+
+.chart-labels div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 100px;
+}
+
+.chart-labels strong {
+  color: #55b8ff;
+  font-size: 12px;
+}
+
+.chart-labels span {
+  color: #aab8ca;
+  font-size: 11px;
+}

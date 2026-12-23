@@ -1,0 +1,398 @@
+.admin-test-drive-page {
+  min-height: 100vh;
+  padding: 35px;
+  color: #f1f5f9;
+  background: #0b1120;
+  overflow-x: hidden;
+}
+
+.test-drive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.test-drive-eyebrow {
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.test-drive-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.test-drive-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.test-drive-refresh {
+  padding: 11px 18px;
+  color: #e0f2fe;
+  background: #172b46;
+  border: 1px solid #245078;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.test-drive-refresh:hover {
+  background: #1e3a5f;
+  transform: translateY(-2px);
+}
+
+.test-drive-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.test-drive-stat {
+  padding: 23px;
+  background: #111c30;
+  border: 1px solid #24334a;
+  border-radius: 14px;
+  transition: 0.2s ease;
+}
+
+.test-drive-stat:hover {
+  border-color: #38bdf8;
+  transform: translateY(-3px);
+}
+
+.test-drive-stat span {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.test-drive-stat strong {
+  display: block;
+  margin-top: 12px;
+  color: #38bdf8;
+  font-size: 29px;
+}
+
+.test-drive-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.test-drive-toolbar h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.test-drive-toolbar select,
+.test-drive-actions select {
+  padding: 10px 13px;
+  color: #e2e8f0;
+  background: #172338;
+  border: 1px solid #34445c;
+  border-radius: 8px;
+  outline: none;
+}
+
+.test-drive-toolbar select:focus,
+.test-drive-actions select:focus {
+  border-color: #38bdf8;
+}
+
+/* TABLE */
+
+.test-drive-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #111c30;
+  border: 1px solid #24334a;
+  border-radius: 13px;
+  scrollbar-width: thin;
+  scrollbar-color: #34516f #111c30;
+}
+
+.test-drive-table {
+  width: 100%;
+  min-width: 1350px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.test-drive-table th {
+  padding: 16px;
+  color: #94a3b8;
+  background: #172338;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.test-drive-table td {
+  padding: 17px 16px;
+  border-top: 1px solid #26354b;
+  color: #e2e8f0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.test-drive-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.test-drive-table tbody tr:hover {
+  background: #172338;
+}
+
+.test-drive-table td strong,
+.test-drive-table td small {
+  display: block;
+}
+
+.test-drive-table td strong {
+  margin-bottom: 5px;
+}
+
+.test-drive-table td small {
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* BOOKING ID */
+
+.test-drive-table td:first-child {
+  color: #38bdf8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* CUSTOMER MESSAGE */
+
+.test-drive-table td:nth-child(7) {
+  min-width: 190px;
+  max-width: 250px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* STATUS */
+
+.test-drive-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.test-drive-status.pending {
+  color: #fbbf24;
+  background: #422f12;
+}
+
+.test-drive-status.approved {
+  color: #4ade80;
+  background: #123a2a;
+}
+
+.test-drive-status.rejected {
+  color: #fb7185;
+  background: #451b29;
+}
+
+.test-drive-status.completed {
+  color: #38bdf8;
+  background: #12334a;
+}
+
+/* ACTIONS */
+
+.test-drive-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 200px;
+}
+
+.test-drive-actions select {
+  max-width: 125px;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.test-drive-delete {
+  padding: 8px 11px;
+  color: #fda4af;
+  background: #451b29;
+  border: 1px solid #713044;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.test-drive-delete:hover:not(:disabled) {
+  color: #fff;
+  background: #be123c;
+}
+
+.test-drive-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.test-drive-actions select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.test-drive-empty {
+  padding: 65px 20px;
+  text-align: center;
+  background: #111c30;
+  border: 1px dashed #34445c;
+  border-radius: 13px;
+}
+
+.test-drive-empty span {
+  font-size: 40px;
+}
+
+.test-drive-empty h3 {
+  margin: 15px 0 8px;
+}
+
+.test-drive-empty p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* ERROR */
+
+.test-drive-error {
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  color: #fecaca;
+  background: #451b29;
+  border: 1px solid #713044;
+  border-radius: 9px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .admin-test-drive-page {
+    padding: 25px 18px;
+  }
+
+  .test-drive-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .admin-test-drive-page {
+    padding: 20px 14px;
+  }
+
+  .test-drive-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .test-drive-header h1 {
+    font-size: 25px;
+  }
+
+  .test-drive-refresh {
+    width: 100%;
+  }
+
+  .test-drive-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .test-drive-stat {
+    padding: 17px;
+  }
+
+  .test-drive-stat strong {
+    font-size: 25px;
+  }
+
+  .test-drive-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .test-drive-toolbar select {
+    width: 100%;
+  }
+
+  .test-drive-table {
+    min-width: 1350px;
+  }
+}
+
+@media (max-width: 400px) {
+  .test-drive-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CANCELLED BOOKING STATUS */
+
+.test-drive-status.cancelled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 13px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 20px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* CANCELLED STATISTICS CARD */
+
+.test-drive-stat.cancelled-stat {
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.test-drive-stat.cancelled-stat strong {
+  color: #f87171;
+}
+
+/* CANCELLED BOOKING NOTE */
+
+.cancelled-note {
+  display: block;
+  margin-top: 7px;
+  color: #f87171;
+  font-size: 11px;
+  font-weight: 600;
+}

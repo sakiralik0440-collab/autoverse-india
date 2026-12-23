@@ -1,0 +1,176 @@
+.vehicle-reviews {
+  margin-top: 60px;
+  padding: 40px;
+  background: #101a29;
+  border: 1px solid #26364b;
+  border-radius: 18px;
+  color: #fff;
+}
+
+.reviews-heading > span {
+  color: #45a4ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.reviews-heading h2 {
+  font-size: 30px;
+  margin: 10px 0 25px;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #172438;
+  border-radius: 12px;
+  width: fit-content;
+}
+
+.rating-summary h3 {
+  font-size: 42px;
+  margin: 0;
+}
+
+.review-stars {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+}
+
+.rating-summary p {
+  color: #aab8ca;
+  font-size: 13px;
+}
+
+.review-form {
+  margin-top: 35px;
+  padding: 28px;
+  background: #172438;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-form h3,
+.reviews-list h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.review-form label {
+  color: #c4d1e1;
+  font-size: 14px;
+}
+
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  padding: 13px;
+  color: #fff;
+  background: #0d1726;
+  border: 1px solid #34465f;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+}
+
+.review-form input:focus,
+.review-form textarea:focus {
+  border-color: #268cff;
+}
+
+.review-form textarea {
+  resize: vertical;
+}
+
+.rating-input {
+  display: flex;
+  gap: 8px;
+  margin: 5px 0 12px;
+}
+
+.rating-input svg {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.rating-input svg:hover {
+  transform: scale(1.15);
+}
+
+.review-form button {
+  width: fit-content;
+  padding: 13px 25px;
+  margin-top: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #0878e8, #00a5ff);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.review-message {
+  color: #55b8ff;
+  font-size: 14px;
+}
+
+.reviews-list {
+  margin-top: 40px;
+}
+
+.review-card {
+  padding: 22px;
+  margin-top: 15px;
+  background: #172438;
+  border: 1px solid #26364b;
+  border-radius: 12px;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.review-card-header h4 {
+  font-size: 16px;
+}
+
+.review-card-header span {
+  color: #91a1b6;
+  font-size: 12px;
+}
+
+.review-card > p {
+  margin-top: 12px;
+  color: #c4d1e1;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .vehicle-reviews {
+    padding: 20px;
+  }
+
+  .reviews-heading h2 {
+    font-size: 24px;
+  }
+
+  .review-form {
+    padding: 18px;
+  }
+
+  .review-card-header {
+    flex-direction: column;
+  }
+}

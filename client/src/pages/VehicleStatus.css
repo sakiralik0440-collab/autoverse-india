@@ -1,0 +1,116 @@
+.vehicle-status-page {
+  min-height: 100vh;
+  padding: 50px 6%;
+  color: #fff;
+  background: #080f1b;
+}
+
+.status-hero {
+  padding: 65px 30px;
+  text-align: center;
+  background: linear-gradient(135deg, #14243a, #0d1726);
+  border: 1px solid #26364b;
+  border-radius: 20px;
+}
+
+.status-hero span {
+  color: #45a4ff;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.status-hero h1 {
+  margin: 15px 0;
+  font-size: 42px;
+}
+
+.status-hero p {
+  color: #aab8ca;
+  font-size: 16px;
+}
+
+.status-vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.status-vehicle-card {
+  padding: 25px;
+  background: #101c2d;
+  border: 1px solid #26364b;
+  border-radius: 15px;
+  transition: 0.3s ease;
+}
+
+.status-vehicle-card:hover {
+  transform: translateY(-5px);
+  border-color: #268cff;
+}
+
+.status-vehicle-info > span {
+  color: #45a4ff;
+  font-size: 13px;
+}
+
+.status-vehicle-info h2 {
+  margin: 12px 0;
+  font-size: 23px;
+}
+
+.status-vehicle-info p {
+  margin: 10px 0;
+  color: #aab8ca;
+  font-size: 14px;
+}
+
+.status-vehicle-card a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 18px;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #0878e8, #00a5ff);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.status-message,
+.status-empty {
+  margin-top: 50px;
+  padding: 35px;
+  color: #aab8ca;
+  text-align: center;
+  background: #101c2d;
+  border-radius: 14px;
+}
+
+.status-empty h2 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .status-vehicle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicle-status-page {
+    padding: 25px 5%;
+  }
+
+  .status-hero {
+    padding: 45px 18px;
+  }
+
+  .status-hero h1 {
+    font-size: 29px;
+  }
+
+  .status-vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+}

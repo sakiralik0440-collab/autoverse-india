@@ -1,0 +1,45 @@
+-- CreateTable
+CREATE TABLE `VehicleVariantSpecification` (
+    `id` INTEGER NOT NULL AUTO_INCREMENT,
+    `variantId` INTEGER NOT NULL,
+    `engineCapacity` VARCHAR(191) NULL,
+    `engineType` VARCHAR(191) NULL,
+    `numberOfCylinders` INTEGER NULL,
+    `maxPower` VARCHAR(191) NULL,
+    `maxTorque` VARCHAR(191) NULL,
+    `mileage` VARCHAR(191) NULL,
+    `maxSpeed` VARCHAR(191) NULL,
+    `coolingSystem` VARCHAR(191) NULL,
+    `emissionStandard` VARCHAR(191) NULL,
+    `transmissionType` VARCHAR(191) NULL,
+    `gearbox` VARCHAR(191) NULL,
+    `clutch` VARCHAR(191) NULL,
+    `fuelTank` VARCHAR(191) NULL,
+    `fuelType` VARCHAR(191) NULL,
+    `batteryCapacity` VARCHAR(191) NULL,
+    `range` VARCHAR(191) NULL,
+    `chargingTime` VARCHAR(191) NULL,
+    `frontBrake` VARCHAR(191) NULL,
+    `rearBrake` VARCHAR(191) NULL,
+    `abs` VARCHAR(191) NULL,
+    `frontSuspension` VARCHAR(191) NULL,
+    `rearSuspension` VARCHAR(191) NULL,
+    `frontTyre` VARCHAR(191) NULL,
+    `rearTyre` VARCHAR(191) NULL,
+    `length` VARCHAR(191) NULL,
+    `width` VARCHAR(191) NULL,
+    `height` VARCHAR(191) NULL,
+    `wheelbase` VARCHAR(191) NULL,
+    `seatHeight` VARCHAR(191) NULL,
+    `groundClearance` VARCHAR(191) NULL,
+    `kerbWeight` VARCHAR(191) NULL,
+    `seatCapacity` INTEGER NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `VehicleVariantSpecification_variantId_key`(`variantId`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- AddForeignKey
+ALTER TABLE `VehicleVariantSpecification` ADD CONSTRAINT `VehicleVariantSpecification_variantId_fkey` FOREIGN KEY (`variantId`) REFERENCES `VehicleVariant`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
