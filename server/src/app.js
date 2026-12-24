@@ -21,9 +21,49 @@ const app = express();
 
 app.use(helmet());
 
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((url) => url.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      // Allow configured frontend URLs
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      // Allow AutoVerse Vercel deployments
+      try {
+        const hostname = new URL(origin).hostname;
+
+        if (
+          hostname.endsWith(".vercel.app") &&
+          hostname.startsWith("autoverse-india")
+        ) {
+          return callback(null, true);
+        }
+
+        // Allow local development
+        if (
+          hostname === "localhost" ||
+          hostname === "127.0.0.1"
+        ) {
+          return callback(null, true);
+        }
+      } catch (error) {
+        return callback(null, false);
+      }
+
+      return callback(null, false);
+    },
+    optionsSuccessStatus: 204,
   })
 );
 
