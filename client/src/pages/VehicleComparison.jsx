@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./VehicleComparison.css";
 
-const API = "http://localhost:5000/api";
+const API = "https://autoverse-india-api.onrender.com/api";
 
 const specificationFields = [
   ["Price", "price"],

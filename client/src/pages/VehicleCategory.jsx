@@ -51,7 +51,7 @@ function VehicleCategory({ category }) {
         setError("");
 
         const response = await axios.get(
-          "http://localhost:5000/api/vehicles",
+          "https://autoverse-india-api.onrender.com/api/vehicles",
           {
             params: { category }
           }
@@ -67,7 +67,7 @@ function VehicleCategory({ category }) {
           vehicleList.map(async (vehicle) => {
             try {
               const imageResponse = await axios.get(
-                `http://localhost:5000/api/images/${vehicle.id}`
+                `https://autoverse-india-api.onrender.com/api/images/${vehicle.id}`
               );
 
               const result = imageResponse.data;

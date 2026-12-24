@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./DealerInfo.css";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/api\/?$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "https://autoverse-india-api.onrender.com").replace(/\/api\/?$/, "");
 
 function DealerInfo({ brandName }) {
     const [dealers, setDealers] = useState([]);

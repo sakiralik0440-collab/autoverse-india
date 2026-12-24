@@ -5,7 +5,7 @@ import VehicleImageUpload from "../components/VehicleImageUpload";
 import "./AdminImages.css";
 
 const API_URL = (
-    import.meta.env.VITE_API_URL || "http://localhost:5000"
+    import.meta.env.VITE_API_URL || "https://autoverse-india-api.onrender.com"
 ).replace(/\/api\/?$/, "");
 
 function AdminImages() {

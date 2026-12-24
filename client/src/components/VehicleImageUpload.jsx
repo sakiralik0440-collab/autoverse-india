@@ -3,7 +3,7 @@ import axios from "axios";
 import "./VehicleImageUpload.css";
 
 const API_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:5000"
+  import.meta.env.VITE_API_URL || "https://autoverse-india-api.onrender.com"
 ).replace(/\/api\/?$/, "");
 
 const VehicleImageUpload = ({ vehicleId, onUploadSuccess }) => {

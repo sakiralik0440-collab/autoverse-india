@@ -19,7 +19,7 @@ const VehicleStatus = () => {
         setError("");
 
         const response = await axios.get(
-          `http://localhost:5000/api/vehicles?status=${status}`
+          `https://autoverse-india-api.onrender.com/api/vehicles?status=${status}`
         );
 
         setVehicles(response.data.data || []);

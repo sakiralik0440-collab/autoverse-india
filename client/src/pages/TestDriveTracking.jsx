@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import "./TestDriveTracking.css";
 
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000")
+const API_URL = (import.meta.env.VITE_API_URL || "https://autoverse-india-api.onrender.com")
   .replace(/\/api\/?$/, "");
 
 const TestDriveTracking = () => {

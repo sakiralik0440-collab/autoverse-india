@@ -3,7 +3,7 @@ import axios from "axios";
 import { Star } from "lucide-react";
 import "./VehicleReviews.css";
 
-const API_URL = "http://localhost:5000/api/reviews";
+const API_URL = "https://autoverse-india-api.onrender.com/api/reviews";
 
 const VehicleReviews = ({ vehicleId }) => {
   const [reviews, setReviews] = useState([]);

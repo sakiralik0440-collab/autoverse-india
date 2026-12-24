@@ -14,7 +14,7 @@ const VehiclePriceHistory = ({ vehicleId }) => {
                 setError("");
 
                 const response = await axios.get(
-                    `http://localhost:5000/api/price-history/${vehicleId}`
+                    `https://autoverse-india-api.onrender.com/api/price-history/${vehicleId}`
                 );
 
                 setPriceData(response.data);
