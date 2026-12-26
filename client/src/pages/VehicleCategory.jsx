@@ -66,59 +66,40 @@ const fallbackImages = {
 // Add verified model-specific image URLs here when available.
 
 const vehicleImageMap = {
-  "tata nexon":
-    "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&auto=format&fit=crop",
-
-  "tata nexon ev":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop",
-
-  "thar roxx":
-    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop",
-
-  "innova crysta":
-    "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900&auto=format&fit=crop",
-
-  "maruti swift":
-    "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&auto=format&fit=crop",
-
-  "grand vitara":
-    "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&auto=format&fit=crop",
-
+  // MG
   "windsor ev":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop",
+    "https://img.gaadicdn.com/images/carexteriorimages/930x620/MG/Windsor-EV/12557/1746614801074/front-view-118.jpg",
 
   "comet ev":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop",
+    "https://allaboutevs.com/uploads/MG%20Comet%20EV%20under%2010%20lakh%20.webp",
+
+  // Tata
+  "nexon ev":
+    "https://automobilehive.com/wp-content/uploads/2023/09/Tata-Nexon-EV-Price-In-Nepal-1-1024x759.jpg",
 
   "tiago ev":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop",
+    "https://img.gaadicdn.com/images/carexteriorimages/930x620/Tata/Tiago-EV/6279/1673512684922/front-view-118.jpg",
 
   "punch ev":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop",
+    "https://asset.autocarindia.com/static/models/colors/20260220_105920_c535f455.png",
 
-  "hero splendor plus":
-    "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&auto=format&fit=crop",
+  // Toyota
+  "innova crysta":
+    "https://cdn-s3.autocarindia.com/Maruti-Suzuki/wagonr-flex-fuel/New_Crysta.png?w=640",
 
-  "bajaj pulsar":
-    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=900&auto=format&fit=crop",
+  // Maruti Suzuki
+  "grand vitara":
+    "https://mc.bajajfinserv.in/media/catalog/product/g/r/grandvitaradeltasmarthybridnexablue_additional11_1.jpeg",
 
-  "classic 350":
-    "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&auto=format&fit=crop",
+  "ertiga":
+    "https://cdn.cartoq.com/photos/maruti-suzuki-ertiga_exterior_front-view_abf4171e.webp",
 
-  "tvs apache":
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=900&auto=format&fit=crop",
+  // Mahindra
+  "xuv 3xo":
+    "https://imgd.aeplcdn.com/1600x900/n/cw/ec/175929/mahindra-xuv-3xo-left-front-three-quarter2.jpeg?isig=0&q=75",
 
-  "honda activa":
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=900&auto=format&fit=crop",
-
-  "tvs jupiter":
-    "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=900&auto=format&fit=crop",
-
-  "ather 450x":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop",
-
-  "tvs iqube":
-    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop"
+  "thar roxx":
+    "https://cdn-s3.autocarindia.com/legacy/cdni/ExtraImages/20240812014541_Mahindra_Thar_Roxx_white.jpg"
 };
 
 // ========================================
@@ -261,12 +242,12 @@ function VehicleCategory({ category }) {
       const matchesFuel =
         !fuelType ||
         vehicle.fuelType?.toLowerCase() ===
-          fuelType.toLowerCase();
+        fuelType.toLowerCase();
 
       const matchesTransmission =
         !transmission ||
         vehicle.transmission?.toLowerCase() ===
-          transmission.toLowerCase();
+        transmission.toLowerCase();
 
       const price = Number(vehicle.price);
 
@@ -589,7 +570,7 @@ function VehicleCategory({ category }) {
 
                         const fallback =
                           fallbackImages[
-                            category === "ev" ? "ev" : category
+                          category === "ev" ? "ev" : category
                           ] || fallbackImages.car;
 
                         if (
