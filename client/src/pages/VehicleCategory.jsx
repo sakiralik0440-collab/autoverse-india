@@ -11,6 +11,13 @@ import axios from "axios";
 import "./VehicleCategory.css";
 
 // ========================================
+// API
+// ========================================
+
+const API_URL =
+  "https://autoverse-india-api.onrender.com/api/vehicles";
+
+// ========================================
 // CATEGORY INFORMATION
 // ========================================
 
@@ -45,7 +52,7 @@ const categoryInfo = {
 };
 
 // ========================================
-// FALLBACK VEHICLE IMAGES
+// FALLBACK IMAGES
 // ========================================
 
 const fallbackImages = {
@@ -62,18 +69,30 @@ const fallbackImages = {
     "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=900&auto=format&fit=crop"
 };
 
-// Specific vehicle image mapping.
-// Add verified model-specific image URLs here when available.
+// ========================================
+// MODEL-SPECIFIC IMAGE MAPPING
+// ========================================
+
+// Verified/previously sourced image URLs.
+// Additional models use category fallback until
+// their individual image URLs are added.
 
 const vehicleImageMap = {
+
+  // ======================================
   // MG
+  // ======================================
+
   "windsor ev":
     "https://img.gaadicdn.com/images/carexteriorimages/930x620/MG/Windsor-EV/12557/1746614801074/front-view-118.jpg",
 
   "comet ev":
     "https://allaboutevs.com/uploads/MG%20Comet%20EV%20under%2010%20lakh%20.webp",
 
-  // Tata
+  // ======================================
+  // TATA
+  // ======================================
+
   "nexon ev":
     "https://automobilehive.com/wp-content/uploads/2023/09/Tata-Nexon-EV-Price-In-Nepal-1-1024x759.jpg",
 
@@ -83,34 +102,73 @@ const vehicleImageMap = {
   "punch ev":
     "https://asset.autocarindia.com/static/models/colors/20260220_105920_c535f455.png",
 
-  // Toyota
+  // ======================================
+  // TOYOTA
+  // ======================================
+
   "innova crysta":
     "https://cdn-s3.autocarindia.com/Maruti-Suzuki/wagonr-flex-fuel/New_Crysta.png?w=640",
 
-  // Maruti Suzuki
+  // ======================================
+  // MARUTI SUZUKI
+  // ======================================
+
   "grand vitara":
     "https://mc.bajajfinserv.in/media/catalog/product/g/r/grandvitaradeltasmarthybridnexablue_additional11_1.jpeg",
 
   "ertiga":
     "https://cdn.cartoq.com/photos/maruti-suzuki-ertiga_exterior_front-view_abf4171e.webp",
 
-  // Mahindra
+  // ======================================
+  // MAHINDRA
+  // ======================================
+
   "xuv 3xo":
     "https://imgd.aeplcdn.com/1600x900/n/cw/ec/175929/mahindra-xuv-3xo-left-front-three-quarter2.jpeg?isig=0&q=75",
 
   "thar roxx":
-    "https://cdn-s3.autocarindia.com/legacy/cdni/ExtraImages/20240812014541_Mahindra_Thar_Roxx_white.jpg"
+    "https://cdn-s3.autocarindia.com/legacy/cdni/ExtraImages/20240812014541_Mahindra_Thar_Roxx_white.jpg",
+
+  // ======================================
+  // YAMAHA
+  // ======================================
+
+  "mt-15 v2":
+    "https://www.yamaha-motor-india.com/theme/v4/images/webp_images/mt_series/mt15v2/color/color_04.webp"
 };
+
+// ========================================
+// GET FALLBACK CATEGORY
+// ========================================
+
+function getFallbackCategory(vehicle, category) {
+  const fuel = (vehicle.fuelType || "").toLowerCase();
+
+  if (
+    category === "ev" ||
+    fuel.includes("electric") ||
+    (vehicle.model || "").toLowerCase().includes("ev")
+  ) {
+    return "ev";
+  }
+
+  return category;
+}
 
 // ========================================
 // GET VEHICLE IMAGE
 // ========================================
 
 function getVehicleImage(vehicle, category) {
+
   // First preference: Database image
+
   const databaseImages = vehicle.images || [];
 
-  if (Array.isArray(databaseImages) && databaseImages.length > 0) {
+  if (
+    Array.isArray(databaseImages) &&
+    databaseImages.length > 0
+  ) {
     const primaryImage =
       databaseImages.find((image) => image.isPrimary) ||
       databaseImages[0];
@@ -120,26 +178,36 @@ function getVehicleImage(vehicle, category) {
     }
   }
 
-  // Second preference: Model-specific frontend image
-  const modelName = `${vehicle.brand?.name || ""} ${vehicle.model || ""}`
+  // Second preference: Model-specific image
+
+  const model = (vehicle.model || "")
     .toLowerCase()
     .trim();
-
-  const model = (vehicle.model || "").toLowerCase().trim();
-
-  if (vehicleImageMap[modelName]) {
-    return vehicleImageMap[modelName];
-  }
 
   if (vehicleImageMap[model]) {
     return vehicleImageMap[model];
   }
 
-  // Third preference: Category fallback
-  const imageCategory =
-    category === "ev" ? "ev" : category;
+  // Third preference: Brand + model
 
-  return fallbackImages[imageCategory] || fallbackImages.car;
+  const brandModel =
+    `${vehicle.brand?.name || ""} ${vehicle.model || ""}`
+      .toLowerCase()
+      .trim();
+
+  if (vehicleImageMap[brandModel]) {
+    return vehicleImageMap[brandModel];
+  }
+
+  // Fourth preference: Category fallback
+
+  const fallbackCategory =
+    getFallbackCategory(vehicle, category);
+
+  return (
+    fallbackImages[fallbackCategory] ||
+    fallbackImages.car
+  );
 }
 
 // ========================================
@@ -147,6 +215,7 @@ function getVehicleImage(vehicle, category) {
 // ========================================
 
 function VehicleCategory({ category }) {
+
   const [vehicles, setVehicles] = useState([]);
 
   const [search, setSearch] = useState("");
@@ -165,76 +234,246 @@ function VehicleCategory({ category }) {
   const data = categoryInfo[category];
 
   // ========================================
-  // FETCH VEHICLES
+  // FETCH ALL VEHICLES WITH PAGINATION
   // ========================================
 
   useEffect(() => {
+
+    let cancelled = false;
+
     const fetchVehicles = async () => {
+
       try {
+
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          "https://autoverse-india-api.onrender.com/api/vehicles",
-          {
-            params: { category }
+        let allVehicles = [];
+        let page = 1;
+        let totalPages = null;
+
+        // Maximum safety limit
+
+        while (page <= 20) {
+
+          const response = await axios.get(API_URL, {
+            params: {
+              category: category === "ev"
+                ? undefined
+                : category,
+
+              page
+            }
+          });
+
+          const result = response.data;
+
+          // Extract vehicles
+
+          let pageVehicles = [];
+
+          if (Array.isArray(result)) {
+
+            pageVehicles = result;
+
+          } else if (Array.isArray(result.data)) {
+
+            pageVehicles = result.data;
+
+          } else if (
+            Array.isArray(result.data?.vehicles)
+          ) {
+
+            pageVehicles = result.data.vehicles;
+
+          } else if (
+            Array.isArray(result.data?.data)
+          ) {
+
+            pageVehicles = result.data.data;
+
           }
+
+          // Stop if no vehicles
+
+          if (pageVehicles.length === 0) {
+            break;
+          }
+
+          allVehicles = [
+            ...allVehicles,
+            ...pageVehicles
+          ];
+
+          // Find pagination information
+
+          const pagination =
+            result.pagination ||
+            result.data?.pagination ||
+            result.meta ||
+            {};
+
+          totalPages =
+            pagination.totalPages ||
+            pagination.total_pages ||
+            result.totalPages ||
+            result.total_pages ||
+            null;
+
+          // If totalPages is available
+
+          if (totalPages) {
+
+            if (page >= Number(totalPages)) {
+              break;
+            }
+
+          } else {
+
+            // API page size is normally 10.
+            // Continue until an incomplete page appears.
+
+            if (pageVehicles.length < 10) {
+              break;
+            }
+
+          }
+
+          page++;
+
+        }
+
+        if (cancelled) return;
+
+        // EV category filtering
+
+        if (category === "ev") {
+
+          allVehicles = allVehicles.filter((vehicle) => {
+
+            const fuel =
+              (vehicle.fuelType || "").toLowerCase();
+
+            const model =
+              (vehicle.model || "").toLowerCase();
+
+            return (
+              fuel.includes("electric") ||
+              model.includes("ev") ||
+              (
+                ["ather", "iqube"].some((name) =>
+                  model.includes(name)
+                )
+              )
+            );
+
+          });
+
+        }
+
+        // Remove duplicate IDs
+
+        const uniqueVehicles = Array.from(
+          new Map(
+            allVehicles.map((vehicle) => [
+              vehicle.id,
+              vehicle
+            ])
+          ).values()
         );
 
-        const result = response.data;
-
-        const vehicleList = Array.isArray(result)
-          ? result
-          : result.data?.vehicles || result.data || [];
-
-        setVehicles(
-          Array.isArray(vehicleList) ? vehicleList : []
-        );
+        setVehicles(uniqueVehicles);
 
       } catch (err) {
+
         console.error("Vehicle Fetch Error:", err);
 
-        setError(
-          "Unable to load vehicles. Please try again."
-        );
+        if (!cancelled) {
+          setError(
+            "Unable to load vehicles. Please try again."
+          );
+        }
 
       } finally {
-        setLoading(false);
+
+        if (!cancelled) {
+          setLoading(false);
+        }
+
       }
+
     };
 
     fetchVehicles();
+
+    return () => {
+      cancelled = true;
+    };
+
   }, [category]);
 
   // ========================================
   // BRAND FILTER
   // ========================================
 
-  const brands = useMemo(
-    () =>
-      [
-        ...new Set(
-          vehicles
-            .map((vehicle) => vehicle.brand?.name)
-            .filter(Boolean)
-        )
-      ].sort(),
-    [vehicles]
-  );
+  const brands = useMemo(() => {
+
+    return [
+      ...new Set(
+        vehicles
+          .map((vehicle) => vehicle.brand?.name)
+          .filter(Boolean)
+      )
+    ].sort();
+
+  }, [vehicles]);
+
+  // ========================================
+  // FUEL TYPES
+  // ========================================
+
+  const fuelTypes = useMemo(() => {
+
+    return [
+      ...new Set(
+        vehicles
+          .map((vehicle) => vehicle.fuelType)
+          .filter(Boolean)
+      )
+    ].sort();
+
+  }, [vehicles]);
+
+  // ========================================
+  // TRANSMISSIONS
+  // ========================================
+
+  const transmissions = useMemo(() => {
+
+    return [
+      ...new Set(
+        vehicles
+          .map((vehicle) => vehicle.transmission)
+          .filter(Boolean)
+      )
+    ].sort();
+
+  }, [vehicles]);
 
   // ========================================
   // FILTER AND SORT VEHICLES
   // ========================================
 
   const filteredVehicles = useMemo(() => {
+
     let result = vehicles.filter((vehicle) => {
+
       const vehicleName =
         `${vehicle.brand?.name || ""} ${vehicle.model || ""}`
           .toLowerCase();
 
-      const matchesSearch = vehicleName.includes(
-        search.toLowerCase()
-      );
+      const matchesSearch =
+        vehicleName.includes(search.toLowerCase());
 
       const matchesBrand =
         !brand || vehicle.brand?.name === brand;
@@ -252,10 +491,12 @@ function VehicleCategory({ category }) {
       const price = Number(vehicle.price);
 
       const matchesMin =
-        minPrice === "" || price >= Number(minPrice);
+        minPrice === "" ||
+        price >= Number(minPrice);
 
       const matchesMax =
-        maxPrice === "" || price <= Number(maxPrice);
+        maxPrice === "" ||
+        price <= Number(maxPrice);
 
       return (
         matchesSearch &&
@@ -265,28 +506,54 @@ function VehicleCategory({ category }) {
         matchesMin &&
         matchesMax
       );
+
     });
 
+    // Price low to high
+
     if (sort === "price-low") {
-      result.sort(
-        (a, b) => Number(a.price) - Number(b.price)
-      );
 
-    } else if (sort === "price-high") {
-      result.sort(
-        (a, b) => Number(b.price) - Number(a.price)
-      );
-
-    } else if (sort === "name") {
-      result.sort(
-        (a, b) => a.model.localeCompare(b.model)
-      );
-
-    } else if (sort === "year") {
       result.sort(
         (a, b) =>
-          (b.launchYear || 0) - (a.launchYear || 0)
+          Number(a.price) - Number(b.price)
       );
+
+    }
+
+    // Price high to low
+
+    else if (sort === "price-high") {
+
+      result.sort(
+        (a, b) =>
+          Number(b.price) - Number(a.price)
+      );
+
+    }
+
+    // Model name
+
+    else if (sort === "name") {
+
+      result.sort(
+        (a, b) =>
+          (a.model || "").localeCompare(
+            b.model || ""
+          )
+      );
+
+    }
+
+    // Latest year
+
+    else if (sort === "year") {
+
+      result.sort(
+        (a, b) =>
+          (b.launchYear || 0) -
+          (a.launchYear || 0)
+      );
+
     }
 
     return result;
@@ -307,13 +574,17 @@ function VehicleCategory({ category }) {
   // ========================================
 
   const clearFilters = () => {
+
     setSearch("");
     setBrand("");
     setFuelType("");
     setTransmission("");
+
     setMinPrice("");
     setMaxPrice("");
+
     setSort("default");
+
   };
 
   // ========================================
@@ -321,11 +592,13 @@ function VehicleCategory({ category }) {
   // ========================================
 
   if (!data) {
+
     return (
       <div className="category-page">
         <h2>Category not found</h2>
       </div>
     );
+
   }
 
   // ========================================
@@ -333,6 +606,7 @@ function VehicleCategory({ category }) {
   // ========================================
 
   return (
+
     <main className="category-page">
 
       {/* HERO SECTION */}
@@ -347,6 +621,8 @@ function VehicleCategory({ category }) {
 
         <p>{data.subtitle}</p>
 
+        {/* SEARCH */}
+
         <div className="category-search">
 
           <Search size={20} />
@@ -355,16 +631,20 @@ function VehicleCategory({ category }) {
             type="text"
             placeholder="Search brand or vehicle model..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) =>
+              setSearch(e.target.value)
+            }
           />
 
           {search && (
+
             <button
               onClick={() => setSearch("")}
               aria-label="Clear search"
             >
               <X size={18} />
             </button>
+
           )}
 
         </div>
@@ -375,11 +655,16 @@ function VehicleCategory({ category }) {
 
       <section className="category-results">
 
+        {/* RESULTS HEADING */}
+
         <div className="category-results-heading">
 
           <div>
+
             <h2>Explore Vehicles</h2>
+
             <p>{data.description}</p>
+
           </div>
 
           <span>
@@ -407,47 +692,68 @@ function VehicleCategory({ category }) {
 
           <div className="vehicle-filter-grid">
 
+            {/* BRAND */}
+
             <label>
+
               Brand
 
               <select
                 value={brand}
-                onChange={(e) => setBrand(e.target.value)}
+                onChange={(e) =>
+                  setBrand(e.target.value)
+                }
               >
-                <option value="">All Brands</option>
+
+                <option value="">
+                  All Brands
+                </option>
 
                 {brands.map((item) => (
+
                   <option key={item} value={item}>
                     {item}
                   </option>
+
                 ))}
+
               </select>
+
             </label>
 
+            {/* FUEL TYPE */}
+
             <label>
+
               Fuel Type
 
               <select
                 value={fuelType}
-                onChange={(e) => setFuelType(e.target.value)}
+                onChange={(e) =>
+                  setFuelType(e.target.value)
+                }
               >
-                <option value="">All Fuel Types</option>
 
-                {[
-                  ...new Set(
-                    vehicles
-                      .map((v) => v.fuelType)
-                      .filter(Boolean)
-                  )
-                ].map((item) => (
+                <option value="">
+                  All Fuel Types
+                </option>
+
+                {fuelTypes.map((item) => (
+
                   <option key={item} value={item}>
                     {item}
                   </option>
+
                 ))}
+
               </select>
+
             </label>
 
+            {/* TRANSMISSION */}
+
             <label>
+
               Transmission
 
               <select
@@ -456,44 +762,64 @@ function VehicleCategory({ category }) {
                   setTransmission(e.target.value)
                 }
               >
-                <option value="">All Transmissions</option>
 
-                {[
-                  ...new Set(
-                    vehicles
-                      .map((v) => v.transmission)
-                      .filter(Boolean)
-                  )
-                ].map((item) => (
+                <option value="">
+                  All Transmissions
+                </option>
+
+                {transmissions.map((item) => (
+
                   <option key={item} value={item}>
                     {item}
                   </option>
+
                 ))}
+
               </select>
+
             </label>
 
+            {/* SORT */}
+
             <label>
+
               Sort By
 
               <select
                 value={sort}
-                onChange={(e) => setSort(e.target.value)}
+                onChange={(e) =>
+                  setSort(e.target.value)
+                }
               >
-                <option value="default">Default</option>
+
+                <option value="default">
+                  Default
+                </option>
+
                 <option value="price-low">
                   Price: Low to High
                 </option>
+
                 <option value="price-high">
                   Price: High to Low
                 </option>
-                <option value="name">Model Name</option>
+
+                <option value="name">
+                  Model Name
+                </option>
+
                 <option value="year">
                   Latest Launch Year
                 </option>
+
               </select>
+
             </label>
 
+            {/* MIN PRICE */}
+
             <label>
+
               Minimum Price (₹)
 
               <input
@@ -505,9 +831,13 @@ function VehicleCategory({ category }) {
                   setMinPrice(e.target.value)
                 }
               />
+
             </label>
 
+            {/* MAX PRICE */}
+
             <label>
+
               Maximum Price (₹)
 
               <input
@@ -519,9 +849,11 @@ function VehicleCategory({ category }) {
                   setMaxPrice(e.target.value)
                 }
               />
+
             </label>
 
           </div>
+
         </div>
 
         {/* LOADING */}
@@ -535,7 +867,9 @@ function VehicleCategory({ category }) {
         ) : error ? (
 
           <div className="category-status category-error">
+
             {error}
+
           </div>
 
         ) : filteredVehicles.length > 0 ? (
@@ -546,10 +880,15 @@ function VehicleCategory({ category }) {
 
             {filteredVehicles.map((vehicle) => {
 
-              const imageUrl = getVehicleImage(
-                vehicle,
-                category
-              );
+              const imageUrl =
+                getVehicleImage(vehicle, category);
+
+              const fallbackCategory =
+                getFallbackCategory(vehicle, category);
+
+              const fallbackImage =
+                fallbackImages[fallbackCategory] ||
+                fallbackImages.car;
 
               return (
 
@@ -564,22 +903,25 @@ function VehicleCategory({ category }) {
 
                     <img
                       src={imageUrl}
-                      alt={`${vehicle.brand?.name || ""} ${vehicle.model}`}
+                      alt={`${vehicle.brand?.name || ""} ${vehicle.model || ""}`}
                       loading="lazy"
+
                       onError={(event) => {
 
-                        const fallback =
-                          fallbackImages[
-                          category === "ev" ? "ev" : category
-                          ] || fallbackImages.car;
+                        const img = event.currentTarget;
 
                         if (
-                          event.currentTarget.src !== fallback
+                          img.dataset.fallbackAttempted !== "true"
                         ) {
-                          event.currentTarget.src = fallback;
+
+                          img.dataset.fallbackAttempted = "true";
+
+                          img.src = fallbackImage;
+
                         } else {
-                          event.currentTarget.style.display =
-                            "none";
+
+                          img.style.display = "none";
+
                         }
 
                       }}
@@ -592,7 +934,9 @@ function VehicleCategory({ category }) {
                   <div className="category-vehicle-info">
 
                     <span className="vehicle-brand-name">
+
                       {vehicle.brand?.name || "Unknown Brand"}
+
                     </span>
 
                     <h3>{vehicle.model}</h3>
@@ -610,15 +954,20 @@ function VehicleCategory({ category }) {
                     </div>
 
                     <h4>
+
                       ₹
-                      {Number(vehicle.price).toLocaleString(
+                      {Number(vehicle.price || 0).toLocaleString(
                         "en-IN"
                       )}
+
                     </h4>
 
                     <Link to={`/vehicle/${vehicle.id}`}>
+
                       Explore Details
+
                       <ArrowUpRight size={17} />
+
                     </Link>
 
                   </div>
@@ -632,6 +981,8 @@ function VehicleCategory({ category }) {
           </div>
 
         ) : (
+
+          /* NO RESULTS */
 
           <div className="category-status">
 
@@ -652,7 +1003,9 @@ function VehicleCategory({ category }) {
       </section>
 
     </main>
+
   );
+
 }
 
 export default VehicleCategory;
