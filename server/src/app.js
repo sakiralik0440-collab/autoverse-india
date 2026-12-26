@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import dotenv from "dotenv";
 import prisma from "./config/prisma.js";
+
 import vehicleRoutes from "./routes/vehicleRoutes.js";
 import brandRoutes from "./routes/brandRoutes.js";
 import specificationRoutes from "./routes/specificationRoutes.js";
@@ -12,62 +13,64 @@ import priceHistoryRoutes from "./routes/priceHistoryRoutes.js";
 import dealerRoutes from "./routes/dealerRoutes.js";
 import testDriveRoutes from "./routes/testDriveRoutes.js";
 import adminAuthRoutes from "./routes/adminAuthRoutes.js";
-import { requireAdmin } from "./middleware/adminAuth.js";
 
+import { requireAdmin } from "./middleware/adminAuth.js";
 
 dotenv.config();
 
 const app = express();
 
-app.use(helmet());
+// ========================================
+// CORS CONFIGURATION
+// ========================================
 
 const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
-  .map((url) => url.trim())
+  .map((url) => url.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests without an Origin header
+      // Allow requests without origin
       if (!origin) {
         return callback(null, true);
       }
 
-      // Allow configured frontend URLs
-      if (allowedOrigins.includes(origin)) {
+      const isAllowed =
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/autoverse-india.*\.vercel\.app$/.test(origin) ||
+        /^http:\/\/localhost(:\d+)?$/.test(origin) ||
+        /^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin);
+
+      console.log("CORS Origin:", origin);
+      console.log("CORS Allowed:", isAllowed);
+
+      if (isAllowed) {
         return callback(null, true);
       }
 
-      // Allow AutoVerse Vercel deployments
-      try {
-        const hostname = new URL(origin).hostname;
-
-        if (
-          hostname.endsWith(".vercel.app") &&
-          hostname.startsWith("autoverse-india")
-        ) {
-          return callback(null, true);
-        }
-
-        // Allow local development
-        if (
-          hostname === "localhost" ||
-          hostname === "127.0.0.1"
-        ) {
-          return callback(null, true);
-        }
-      } catch (error) {
-        return callback(null, false);
-      }
-
-      return callback(null, false);
+      return callback(new Error("CORS: Origin not allowed"));
     },
+
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+    allowedHeaders: ["Content-Type", "Authorization"],
+
     optionsSuccessStatus: 204,
   })
 );
 
+// ========================================
+// MIDDLEWARE
+// ========================================
+
+app.use(helmet());
 app.use(express.json());
+
+// ========================================
+// API ROUTES
+// ========================================
 
 app.use("/api/vehicles", vehicleRoutes);
 app.use("/api/brands", brandRoutes);
@@ -79,13 +82,21 @@ app.use("/api/dealers", dealerRoutes);
 app.use("/api/admin/auth", adminAuthRoutes);
 app.use("/api/test-drives", testDriveRoutes);
 
+// ========================================
+// ADMIN TEST ROUTE
+// ========================================
+
 app.get("/api/admin/test", requireAdmin, (req, res) => {
   res.json({
     success: true,
     message: "Admin authentication working!",
-    admin: req.admin
+    admin: req.admin,
   });
 });
+
+// ========================================
+// HOME ROUTE
+// ========================================
 
 app.get("/", (req, res) => {
   res.json({
@@ -94,6 +105,10 @@ app.get("/", (req, res) => {
   });
 });
 
+// ========================================
+// HEALTH CHECK
+// ========================================
+
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
@@ -101,6 +116,10 @@ app.get("/api/health", (req, res) => {
     database: "MySQL + Prisma",
   });
 });
+
+// ========================================
+// SERVER START
+// ========================================
 
 const PORT = process.env.PORT || 5000;
 
@@ -111,7 +130,7 @@ const startServer = async () => {
     console.log("MySQL Connected Successfully!");
 
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+      console.log(`AutoVerse API running on port ${PORT}`);
     });
   } catch (error) {
     console.error("Database Connection Failed:", error.message);
